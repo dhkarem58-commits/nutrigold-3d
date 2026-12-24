@@ -30,7 +30,7 @@ window.ALMOTAHEDA_CONFIG = {
       label: 'المقترح 01',
       title: 'التصميم الكلاسيكي',
       subtitle: 'شريط مزايا أفقي أسفل الصورة مع توزيع متوازن',
-      glbUrl: '/NutriGold_3D.glb',
+      glbUrl: '/NutriGold_3D.glb?v=2',
       route: '/',
       downloadName: 'AlMotaheda_NutriGold_Proposal01_3D.png'
     },
@@ -40,7 +40,7 @@ window.ALMOTAHEDA_CONFIG = {
       label: 'المقترح 02 (D1)',
       title: 'التصميم العصري D1',
       subtitle: 'إطار ذهبي جانبي مع أيقونات مزايا رأسية بارزة',
-      glbUrl: '/d1/NutriGold_D1_3D.glb',
+      glbUrl: '/d1/NutriGold_D1_3D.glb?v=2',
       route: '/d1',
       downloadName: 'AlMotaheda_NutriGold_D1_Proposal02_3D.png'
     }

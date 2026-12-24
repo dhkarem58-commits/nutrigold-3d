@@ -106,30 +106,34 @@
   controls.autoRotate = true;
   controls.autoRotateSpeed = 1.2;
 
-  // Studio PMREM reflection environment
+  // Studio PMREM reflection environment (crafted for realistic white laminated poly creases)
   const room = new THREE.Scene();
-  room.background = new THREE.Color(0x7c7c7c);
+  room.background = new THREE.Color(0x6e737d);
   [
-    [-3, 2, 3, 1.5, 4],
-    [4, 1, 1, 0.8, 4],
-    [0, 5, 0, 4, 0.5],
-    [1, 1, -5, 4, 2]
-  ].forEach(([x, y, z, w, h]) => {
+    [-3.2, 1.8, 2.8, 1.4, 4.8, 3.6],
+    [3.8, 1.2, 1.4, 0.9, 4.5, 3.2],
+    [0, 4.8, 0.8, 4.4, 0.9, 3.0],
+    [1.4, 1.0, -4.5, 3.6, 2.8, 2.8],
+    [-2.5, 0.6, -3.5, 2.0, 3.2, 2.2]
+  ].forEach(([x, y, z, w, h, b]) => {
     const panel = new THREE.Mesh(
       new THREE.PlaneGeometry(w, h),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 3, 3), side: 2 })
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(b, b, b), side: 2 })
     );
     panel.position.set(x, y, z);
     panel.lookAt(0, 0, 0);
     room.add(panel);
   });
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(room, 0.04).texture;
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(room, 0.035).texture;
 
   // Studio Lights
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x888888, 0.36));
-  const keyLight = new THREE.DirectionalLight(0xffffff, 0.46);
-  keyLight.position.set(-1, 1, 1.5);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x808794, 0.40));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 0.62);
+  keyLight.position.set(-1.2, 1.3, 1.8);
   scene.add(keyLight);
+  const rimLight = new THREE.DirectionalLight(0xeef4ff, 0.28);
+  rimLight.position.set(1.8, 0.8, -1.2);
+  scene.add(rimLight);
 
   // Soft contact shadow
   const shadowCanvas = document.createElement('canvas');
@@ -240,9 +244,14 @@
         if (token !== loadToken) return;
         const maxAniso = renderer.capabilities.getMaxAnisotropy();
         gltf.scene.traverse((obj) => {
-          if (obj.isMesh && obj.material && obj.material.map) {
-            obj.material.map.anisotropy = Math.min(8, maxAniso);
-            obj.material.envMapIntensity = 0.55;
+          if (obj.isMesh && obj.material) {
+            if (obj.material.map) obj.material.map.anisotropy = Math.min(8, maxAniso);
+            if (obj.material.normalMap) obj.material.normalMap.anisotropy = Math.min(8, maxAniso);
+            if (obj.material.name === 'bag') {
+              obj.material.envMapIntensity = 0.88;
+            } else {
+              obj.material.envMapIntensity = 0.52;
+            }
           }
         });
         modelCache.set(design.id, gltf.scene);
