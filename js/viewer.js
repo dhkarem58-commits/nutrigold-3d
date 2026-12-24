@@ -74,7 +74,7 @@
       btn.classList.toggle('active', btn.dataset.designId === design.id);
     });
     if (activePillTitle) activePillTitle.textContent = `${cfg.product.nameEn} · ${design.label}`;
-    if (activePillSub) activePillSub.textContent = `${design.title} — ${cfg.product.weight}`;
+    if (activePillSub) activePillSub.textContent = `${design.title}\u200F — ${cfg.product.weight}`;
     if (drawerProposalTitle) drawerProposalTitle.textContent = `${design.label}: ${design.title}`;
     if (drawerProposalSub) drawerProposalSub.textContent = design.subtitle;
     document.title = `${cfg.brand.nameAr} | ${cfg.product.nameEn} — ${design.label}`;
