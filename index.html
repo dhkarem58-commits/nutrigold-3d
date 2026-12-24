@@ -1,399 +1,136 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-initial-design="classic">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>Nutri Gold — معاينة 3D تفاعلية</title>
-  <meta name="description" content="معاينة تفاعلية ثلاثية الأبعاد لتصميم عبوة Nutri Gold بوزن 5 كجم.">
-  <meta property="og:title" content="Nutri Gold — معاينة 3D تفاعلية">
-  <meta property="og:description" content="حرّك العبوة وقرّبها لمعاينة كافة تفاصيل التصميم بزاوية 360 درجة.">
+  <meta name="theme-color" content="#111f59">
+  <title>المتحدة فيت | Nutri Gold — معاينة 3D تفاعلية</title>
+  <meta name="description" content="استوديو المعاينة ثلاثية الأبعاد من المتحدة فيت (ALMOTAHEDA Vet) — معاينة مقترحات تصميم عبوة Nutri Gold بوزن 5 كجم.">
+  <meta property="og:title" content="المتحدة فيت | معاينة 3D لعبوة Nutri Gold">
+  <meta property="og:description" content="استعرض تصميم عبوة Nutri Gold بزاوية 360 درجة وقارن بين المقترحات مباشرة — جودة عالمية بأيدٍ مصرية.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#5a3020">
+  <link rel="icon" href="/assets/almotaheda-logo.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --brown: #5a3020;
-      --brown-deep: #3d1f14;
-      --gold: #f6e6b0;
-      --gold-rich: #d8b45c;
-      --bg-a: #f0eee9;
-      --bg-b: #beb9b0;
-      --surface: rgba(255, 255, 255, 0.68);
-      --surface-border: rgba(90, 48, 32, 0.14);
-      --text: #3a2015;
-      --text-muted: rgba(58, 32, 21, 0.65);
-      --shadow: 0 12px 36px rgba(34, 18, 12, 0.16);
-    }
-
-    body.dark {
-      --bg-a: #362219;
-      --bg-b: #140d0a;
-      --surface: rgba(28, 17, 13, 0.72);
-      --surface-border: rgba(246, 230, 176, 0.18);
-      --text: #f8eed0;
-      --text-muted: rgba(248, 238, 208, 0.68);
-      --shadow: 0 14px 40px rgba(0, 0, 0, 0.42);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      height: 100%;
-      overflow: hidden;
-      font-family: "Cairo", Tahoma, system-ui, sans-serif;
-      background: radial-gradient(circle at 50% 42%, var(--bg-a) 0%, var(--bg-b) 100%);
-      color: var(--text);
-      transition: background 0.35s ease, color 0.35s ease;
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: grab;
-    }
-
-    canvas:active {
-      cursor: grabbing;
-    }
-
-    /* Top bar */
-    .topbar {
-      position: fixed;
-      top: 16px;
-      inset-inline: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--shadow);
-      pointer-events: auto;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-rich) 100%);
-      box-shadow: 0 0 0 3px rgba(216, 180, 92, 0.25);
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .brand-title {
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.2px;
-      direction: ltr;
-      text-align: right;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .theme-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--surface-border);
-      background: var(--surface);
-      color: var(--text);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--shadow);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      pointer-events: auto;
-      transition: transform 0.18s ease, background 0.2s ease;
-    }
-
-    .theme-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .theme-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* Hint pill */
-    .hint {
-      position: fixed;
-      bottom: 84px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(58, 32, 21, 0.72);
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      pointer-events: none;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-      z-index: 9;
-    }
-
-    .hint.hidden {
-      opacity: 0;
-      transform: translateX(-50%) translateY(6px);
-    }
-
-    /* Control dock */
-    .dock-wrap {
-      position: fixed;
-      bottom: 18px;
-      inset-inline: 12px;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    .dock {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: var(--shadow);
-      pointer-events: auto;
-      max-width: 100%;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .dock::-webkit-scrollbar {
-      display: none;
-    }
-
-    .btn {
-      border: 0;
-      border-radius: 999px;
-      padding: 9px 14px;
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn:hover {
-      background: rgba(90, 48, 32, 0.1);
-    }
-
-    body.dark .btn:hover {
-      background: rgba(246, 230, 176, 0.12);
-    }
-
-    .btn:active {
-      transform: scale(0.96);
-    }
-
-    .btn.active {
-      background: linear-gradient(135deg, var(--brown) 0%, var(--brown-deep) 100%);
-      color: var(--gold);
-      box-shadow: 0 4px 12px rgba(61, 31, 20, 0.28);
-    }
-
-    .btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    .divider {
-      width: 1px;
-      height: 22px;
-      background: var(--surface-border);
-      margin-inline: 2px;
-      flex-shrink: 0;
-    }
-
-    /* Loading overlay */
-    .loader {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 14px;
-      background: radial-gradient(circle at 50% 42%, var(--bg-a) 0%, var(--bg-b) 100%);
-      z-index: 30;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
-
-    .loader.done {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .loader-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--brown);
-      letter-spacing: 0.4px;
-      direction: ltr;
-    }
-
-    .loader-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: -8px;
-    }
-
-    .progress-track {
-      width: min(260px, 72vw);
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(90, 48, 32, 0.14);
-      overflow: hidden;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--brown) 0%, var(--gold-rich) 100%);
-      transition: width 0.2s ease;
-    }
-
-    .progress-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--brown);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .error-box {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      text-align: center;
-      padding: 0 20px;
-    }
-
-    .error-box.show {
-      display: flex;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-8px);
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--brown-deep);
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 25;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media (max-width: 560px) {
-      .topbar {
-        top: 12px;
-        inset-inline: 12px;
-      }
-      .btn {
-        padding: 8px 11px;
-        font-size: 12px;
-      }
-      .btn span.hide-sm {
-        display: none;
-      }
-      .hint {
-        bottom: 76px;
-        font-size: 11px;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/studio.css">
 </head>
 <body>
-  <div class="topbar">
-    <div class="brand">
-      <span class="brand-dot"></span>
-      <div class="brand-text">
-        <span class="brand-title">Nutri Gold</span>
-        <span class="brand-sub">5KG • معاينة ثلاثية الأبعاد</span>
+  <div class="brand-topline" aria-hidden="true"></div>
+
+  <header class="studio-header">
+    <div class="header-brand">
+      <div class="logo-wrap">
+        <img src="/assets/almotaheda-logo.webp" alt="المتحدة فيت — ALMOTAHEDA Vet">
+      </div>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <div class="brand-meta">
+        <strong>استوديو معاينة العبوات 3D</strong>
+        <span>جودة عالمية بأيدٍ مصرية</span>
       </div>
     </div>
-    <button class="theme-btn" id="themeBtn" type="button" title="تبديل الخلفية" aria-label="تبديل الخلفية">
-      <svg id="themeIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>
-    </button>
+
+    <div class="proposal-switcher" data-proposal-switcher role="tablist" aria-label="اختيار المقترح"></div>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="btnSpecs" type="button" aria-expanded="false" aria-controls="specsDrawer">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <span class="hide-xs">بطاقة المنتج</span>
+      </button>
+      <button class="icon-btn square" id="btnTheme" type="button" title="تبديل إضاءة الاستوديو" aria-label="تبديل إضاءة الاستوديو">
+        <svg id="themeIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <a class="cta-whatsapp" data-whatsapp-cta href="https://wa.me/201007863149" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span class="hide-xs">اعتماد / ملاحظات</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="mobile-switcher-bar">
+    <div class="proposal-switcher" data-proposal-switcher role="tablist" aria-label="اختيار المقترح"></div>
   </div>
 
-  <div class="hint" id="hint">اسحب للتدوير • قرّب للتفاصيل</div>
-  <div class="toast" id="toast"></div>
+  <div class="active-pill">
+    <span class="active-pill-dot"></span>
+    <div class="active-pill-copy">
+      <strong id="activePillTitle">Nutri Gold · المقترح 01</strong>
+      <small id="activePillSub">التصميم الكلاسيكي — 5 كجم</small>
+    </div>
+  </div>
+
+  <aside class="specs-drawer" id="specsDrawer" aria-label="بطاقة المنتج والمواصفات">
+    <div class="specs-head">
+      <div>
+        <span class="specs-kicker">ALMOTAHEDA VET · 3D PREVIEW</span>
+        <h2>Nutri Gold — مكمل علفي متكامل</h2>
+        <p>للتسمين وإدرار اللبن · للأبقار والجاموس والأغنام</p>
+      </div>
+      <button class="drawer-close" id="btnCloseSpecs" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <div class="specs-body">
+      <div class="spec-chip-row">
+        <span class="spec-chip">الوزن الصافي: 5 كجم</span>
+        <span class="spec-chip navy">عبوة بمقبض مدمج</span>
+        <span class="spec-chip navy">معاينة 360°</span>
+      </div>
+
+      <div class="active-proposal-box">
+        <strong id="drawerProposalTitle">المقترح 01: التصميم الكلاسيكي</strong>
+        <span id="drawerProposalSub">شريط مزايا أفقي أسفل الصورة مع توزيع متوازن</span>
+      </div>
+
+      <div>
+        <h3 class="spec-section-title">المكونات والمزايا الرئيسية</h3>
+        <div class="benefits-grid">
+          <div class="benefit-card"><strong>فيتامينات</strong><small>Vitamins</small></div>
+          <div class="benefit-card"><strong>أملاح معدنية</strong><small>Essential Minerals</small></div>
+          <div class="benefit-card"><strong>مضاد سموم</strong><small>Toxin Binder</small></div>
+          <div class="benefit-card"><strong>خميرة وبكتيريا حية</strong><small>Live Yeast &amp; Bacteria</small></div>
+        </div>
+      </div>
+
+      <div class="specs-contact">
+        <a class="cta-whatsapp" data-whatsapp-cta href="https://wa.me/201007863149" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span>إرسال الملاحظات أو الاعتماد عبر واتساب</span>
+        </a>
+        <div class="contact-links">
+          <a class="contact-mini" href="tel:01007863149">☎ 01007863149</a>
+          <a class="contact-mini" href="mailto:valmotahedaved@gmail.com">✉ البريد الرسمي</a>
+        </div>
+        <div class="specs-foot">
+          المتحدة فيت · مدينة برج العرب — المنطقة الصناعية جنوب الثالثة — القطعة 16 – بلوك 6
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main id="stage-canvas-host" aria-label="عرض ثلاثي الأبعاد لعبوة Nutri Gold"></main>
+
+  <div class="hint-pill" id="hint">اسحب للتدوير • قرّب لفحص تفاصيل الطباعة</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="dock-wrap">
-    <nav class="dock" aria-label="أدوات المعاينة">
-      <button class="btn" id="btnFront" type="button">
+    <nav class="dock" aria-label="أدوات المعاينة ثلاثية الأبعاد">
+      <button class="dock-btn" id="btnFront" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="3" width="16" height="18" rx="2"/>
           <path d="M9 8h6M9 12h6"/>
         </svg>
         <span>أمام</span>
       </button>
-      <button class="btn" id="btnAngle" type="button">
+      <button class="dock-btn" id="btnAngle" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
           <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
@@ -401,29 +138,35 @@
         </svg>
         <span>بزاوية</span>
       </button>
-      <button class="btn" id="btnBack" type="button">
+      <button class="dock-btn" id="btnBack" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
           <path d="M3 3v5h5"/>
         </svg>
         <span>خلف</span>
       </button>
-      <span class="divider"></span>
-      <button class="btn active" id="btnRotate" type="button">
+      <span class="dock-sep"></span>
+      <button class="dock-btn accent-active" id="btnRotate" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
           <polyline points="21 3 21 9 15 9"/>
         </svg>
         <span>دوران</span>
       </button>
-      <button class="btn" id="btnShot" type="button" title="حفظ صورة PNG">
+      <button class="dock-btn" id="btnReset" type="button" title="إعادة ضبط الزاوية" aria-label="إعادة ضبط الزاوية">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 4v6h6"/>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+        </svg>
+      </button>
+      <button class="dock-btn" id="btnShot" type="button" title="حفظ لقطة PNG">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
           <circle cx="12" cy="13" r="4"/>
         </svg>
         <span class="hide-sm">حفظ صورة</span>
       </button>
-      <button class="btn" id="btnFull" type="button" title="ملء الشاشة" aria-label="ملء الشاشة">
+      <button class="dock-btn" id="btnFull" type="button" title="ملء الشاشة" aria-label="ملء الشاشة">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 3 21 3 21 9"/>
           <polyline points="9 21 3 21 3 15"/>
@@ -434,277 +177,26 @@
     </nav>
   </div>
 
-  <div class="loader" id="loader">
-    <div class="loader-title">Nutri Gold 3D</div>
-    <div class="loader-sub">جاري تحميل النموذج ثلاثي الأبعاد…</div>
-    <div class="progress-track">
-      <div class="progress-bar" id="progressBar"></div>
+  <div class="brand-watermark">© المتحدة فيت · ALMOTAHEDA Vet</div>
+
+  <div class="loader-overlay" id="loader">
+    <div class="loader-logo">
+      <img src="/assets/almotaheda-logo.webp" alt="المتحدة فيت">
     </div>
-    <div class="progress-label" id="progressLabel">0%</div>
+    <div class="loader-title" id="loaderTitle">Nutri Gold · المقترح 01</div>
+    <div class="loader-sub">جاري تجهيز النموذج ثلاثي الأبعاد…</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-pct" id="progressPct">0%</div>
     <div class="error-box" id="errorBox">
-      <div style="font-size:14px;font-weight:600;color:#8c2323;">تعذّر تحميل النموذج ثلاثي الأبعاد</div>
-      <button class="btn active" id="retryBtn" type="button">إعادة المحاولة</button>
+      <div style="font-size:13.5px;font-weight:700;color:#c0392b;">تعذّر تحميل النموذج ثلاثي الأبعاد</div>
+      <button class="cta-whatsapp" id="retryBtn" type="button">إعادة المحاولة</button>
     </div>
   </div>
 
-  <script src="./three-bundle.js"></script>
-  <script>
-    (function () {
-      const loaderEl = document.getElementById('loader');
-      const progressBar = document.getElementById('progressBar');
-      const progressLabel = document.getElementById('progressLabel');
-      const errorBox = document.getElementById('errorBox');
-      const retryBtn = document.getElementById('retryBtn');
-      const hintEl = document.getElementById('hint');
-      const toastEl = document.getElementById('toast');
-      const btnFront = document.getElementById('btnFront');
-      const btnAngle = document.getElementById('btnAngle');
-      const btnBack = document.getElementById('btnBack');
-      const btnRotate = document.getElementById('btnRotate');
-      const btnShot = document.getElementById('btnShot');
-      const btnFull = document.getElementById('btnFull');
-      const themeBtn = document.getElementById('themeBtn');
-      const themeIcon = document.getElementById('themeIcon');
-
-      let toastTimer = null;
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
-      }
-
-      // Renderer setup (matches original fidelity)
-      const renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        preserveDrawingBuffer: true
-      });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.outputEncoding = THREE.sRGBEncoding;
-      document.body.prepend(renderer.domElement);
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 10);
-      const controls = new THREE.OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.07;
-      controls.enablePan = false;
-      controls.minDistance = 0.42;
-      controls.maxDistance = 1.65;
-      controls.autoRotate = true;
-      controls.autoRotateSpeed = 1.25;
-
-      // Studio reflection environment (exact match to original)
-      const room = new THREE.Scene();
-      room.background = new THREE.Color(0x777777);
-      [
-        [-3, 2, 3, 1.5, 4],
-        [4, 1, 1, 0.8, 4],
-        [0, 5, 0, 4, 0.5],
-        [1, 1, -5, 4, 2]
-      ].forEach(([x, y, z, w, h]) => {
-        const panel = new THREE.Mesh(
-          new THREE.PlaneGeometry(w, h),
-          new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 3, 3), side: 2 })
-        );
-        panel.position.set(x, y, z);
-        panel.lookAt(0, 0, 0);
-        room.add(panel);
-      });
-      scene.environment = new THREE.PMREMGenerator(renderer).fromScene(room, 0.04).texture;
-
-      // Key & fill lights
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x888888, 0.35));
-      const keyLight = new THREE.DirectionalLight(0xffffff, 0.45);
-      keyLight.position.set(-1, 1, 1.5);
-      scene.add(keyLight);
-
-      // Soft contact shadow
-      const shadowCanvas = document.createElement('canvas');
-      shadowCanvas.width = shadowCanvas.height = 256;
-      const sctx = shadowCanvas.getContext('2d');
-      const sgrad = sctx.createRadialGradient(128, 128, 10, 128, 128, 128);
-      sgrad.addColorStop(0, 'rgba(0,0,0,0.36)');
-      sgrad.addColorStop(1, 'rgba(0,0,0,0)');
-      sctx.fillStyle = sgrad;
-      sctx.fillRect(0, 0, 256, 256);
-      const shadow = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.36, 0.12),
-        new THREE.MeshBasicMaterial({
-          map: new THREE.CanvasTexture(shadowCanvas),
-          transparent: true,
-          depthWrite: false
-        })
-      );
-      shadow.rotation.x = -Math.PI / 2;
-      shadow.position.y = -0.181;
-      scene.add(shadow);
-
-      // Responsive framing
-      let dist = 0.92;
-      let camTargetPos = null;
-
-      function updateSize() {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        renderer.setSize(w, h);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        dist = Math.max(1.08, 0.72 / camera.aspect);
-      }
-
-      window.addEventListener('resize', updateSize);
-      updateSize();
-      camera.position.set(Math.sin(0.35) * dist, 0.03, Math.cos(0.35) * dist);
-      controls.update();
-
-      function moveToAngle(angle, immediate) {
-        const goal = new THREE.Vector3(Math.sin(angle) * dist, 0.03, Math.cos(angle) * dist);
-        if (immediate) {
-          camera.position.copy(goal);
-          camTargetPos = null;
-          controls.update();
-        } else {
-          camTargetPos = goal;
-        }
-      }
-
-      function setRotateUI(on) {
-        controls.autoRotate = on;
-        btnRotate.classList.toggle('active', on);
-      }
-
-      function setActiveView(btn) {
-        [btnFront, btnAngle, btnBack].forEach((b) => b.classList.toggle('active', b === btn));
-      }
-
-      // Hide interaction hint once user interacts
-      let hintHidden = false;
-      function hideHint() {
-        if (!hintHidden) {
-          hintHidden = true;
-          hintEl.classList.add('hidden');
-        }
-      }
-
-      controls.addEventListener('start', () => {
-        camTargetPos = null;
-        hideHint();
-      });
-
-      // Load GLB model
-      const gltfLoader = new THREE.GLTFLoader();
-      function loadModel() {
-        errorBox.classList.remove('show');
-        progressBar.style.width = '5%';
-        progressLabel.textContent = '5%';
-        gltfLoader.load(
-          './NutriGold_3D.glb',
-          (gltf) => {
-            const maxAniso = renderer.capabilities.getMaxAnisotropy();
-            gltf.scene.traverse((obj) => {
-              if (obj.isMesh && obj.material && obj.material.map) {
-                obj.material.map.anisotropy = Math.min(8, maxAniso);
-                obj.material.envMapIntensity = 0.55;
-              }
-            });
-            scene.add(gltf.scene);
-            progressBar.style.width = '100%';
-            progressLabel.textContent = '100%';
-            setTimeout(() => loaderEl.classList.add('done'), 260);
-          },
-          (xhr) => {
-            if (xhr.lengthComputable && xhr.total > 0) {
-              const pct = Math.min(99, Math.round((xhr.loaded / xhr.total) * 100));
-              progressBar.style.width = pct + '%';
-              progressLabel.textContent = pct + '%';
-            }
-          },
-          () => {
-            errorBox.classList.add('show');
-          }
-        );
-      }
-
-      loadModel();
-      retryBtn.addEventListener('click', loadModel);
-
-      // Controls events
-      btnFront.addEventListener('click', () => {
-        setRotateUI(false);
-        setActiveView(btnFront);
-        moveToAngle(0, false);
-        hideHint();
-      });
-
-      btnAngle.addEventListener('click', () => {
-        setRotateUI(false);
-        setActiveView(btnAngle);
-        moveToAngle(0.58, false);
-        hideHint();
-      });
-
-      btnBack.addEventListener('click', () => {
-        setRotateUI(false);
-        setActiveView(btnBack);
-        moveToAngle(Math.PI, false);
-        hideHint();
-      });
-
-      btnRotate.addEventListener('click', () => {
-        const next = !controls.autoRotate;
-        setRotateUI(next);
-        if (next) setActiveView(null);
-        hideHint();
-      });
-
-      btnShot.addEventListener('click', () => {
-        renderer.render(scene, camera);
-        const a = document.createElement('a');
-        a.download = 'NutriGold_3D.png';
-        a.href = renderer.domElement.toDataURL('image/png');
-        a.click();
-        showToast('تم حفظ الصورة بنجاح');
-      });
-
-      btnFull.addEventListener('click', () => {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen?.().catch(() => {});
-        } else {
-          document.exitFullscreen?.().catch(() => {});
-        }
-      });
-
-      // Theme toggle (light / dark studio)
-      themeBtn.addEventListener('click', () => {
-        const dark = document.body.classList.toggle('dark');
-        themeIcon.innerHTML = dark
-          ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
-          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-      });
-
-      // Keyboard shortcut: space toggles rotation
-      window.addEventListener('keydown', (e) => {
-        if (e.code === 'Space' && e.target.tagName !== 'BUTTON') {
-          e.preventDefault();
-          btnRotate.click();
-        }
-      });
-
-      // Render loop
-      renderer.setAnimationLoop(() => {
-        if (camTargetPos) {
-          camera.position.lerp(camTargetPos, 0.12);
-          if (camera.position.distanceTo(camTargetPos) < 0.004) {
-            camera.position.copy(camTargetPos);
-            camTargetPos = null;
-          }
-        }
-        controls.update();
-        renderer.render(scene, camera);
-      });
-    })();
-  </script>
+  <script src="/three-bundle.js"></script>
+  <script src="/js/models.js"></script>
+  <script src="/js/viewer.js"></script>
 </body>
 </html>
