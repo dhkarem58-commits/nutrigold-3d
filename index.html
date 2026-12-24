@@ -551,7 +551,7 @@
         renderer.setSize(w, h);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
-        dist = Math.max(0.86, 0.62 / camera.aspect);
+        dist = Math.max(1.08, 0.72 / camera.aspect);
       }
 
       window.addEventListener('resize', updateSize);
